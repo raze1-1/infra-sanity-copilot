@@ -1,0 +1,4 @@
+- 2025-11-23T20:08:52+00:00 Initialized project structure, added detectors, audits, fixes, CLI commands, report builder, and documentation.
+- 2025-11-23T20:09:54+00:00 Provided local testing instructions for Infra Sanity Copilot.
+- 2025-11-23T20:10:16+00:00 Shared next-step options to install deps and run audits; awaiting repo path/approval to execute.
+- 2025-11-23T20:28:01+00:00 Swapped CLI entrypoint to uv-friendly infra_sanity_cli package, fixed Typer wiring, created example-repo, ran uv installs/tests/audit/apply/report/export; generated reports and patches.

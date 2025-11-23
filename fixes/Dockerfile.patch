@@ -1,0 +1,11 @@
+--- <REDACTED_ABS_PATH>/example-repo/Dockerfile
+
++++ <REDACTED_ABS_PATH>/example-repo/Dockerfile
+
+@@ -4,3 +4,5 @@
+
+ RUN apt-get update && apt-get install -y curl
+ COPY . .
+ CMD ["python", "app.py"]
++
++HEALTHCHECK --interval=30s --timeout=5s CMD pg_isready || exit 1

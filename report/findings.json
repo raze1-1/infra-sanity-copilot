@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Dockerfile missing non-root user",
+    "description": "Containers should drop root privileges to limit blast radius.",
+    "recommendation": "Add a dedicated user and switch with `USER app`.",
+    "severity": "high",
+    "category": "docker",
+    "path": "<REDACTED_ABS_PATH>/example-repo/Dockerfile",
+    "patch_file": null,
+    "diff": null
+  },
+  {
+    "title": "APT cache not cleaned",
+    "description": "APT cache increases image size and may leak mirrors.",
+    "recommendation": "Clean package caches after install (rm -rf /var/lib/apt/lists/*).",
+    "severity": "low",
+    "category": "docker",
+    "path": "<REDACTED_ABS_PATH>/example-repo/Dockerfile",
+    "patch_file": null,
+    "diff": null
+  },
+  {
+    "title": "No healthcheck defined",
+    "description": "Missing HEALTHCHECK prevents platforms from detecting unhealthy containers.",
+    "recommendation": "Add a HEALTHCHECK command with sensible intervals.",
+    "severity": "medium",
+    "category": "docker",
+    "path": "<REDACTED_ABS_PATH>/example-repo/Dockerfile",
+    "patch_file": null,
+    "diff": null
+  },
+  {
+    "title": "Terraform version not pinned",
+    "description": "Lack of required_version causes provider drift across machines.",
+    "recommendation": "Declare required_version in terraform block.",
+    "severity": "low",
+    "category": "terraform",
+    "path": "<REDACTED_ABS_PATH>/example-repo/terraform/main.tf",
+    "patch_file": null,
+    "diff": null
+  },
+  {
+    "title": "CI pipeline lacks PR context",
+    "description": "Pipelines may run only on default branch; missing PR triggers reduces coverage.",
+    "recommendation": "Ensure workflows trigger on pull/merge requests for validation.",
+    "severity": "medium",
+    "category": "cicd",
+    "path": "<REDACTED_ABS_PATH>/example-repo/.github/workflows/ci.yml",
+    "patch_file": null,
+    "diff": null
+  },
+  {
+    "title": "CI cache not configured",
+    "description": "No caching leads to slower builds and wasted resources.",
+    "recommendation": "Configure dependency caching (actions/cache, cache: for GitLab, save_cache for CircleCI).",
+    "severity": "low",
+    "category": "cicd",
+    "path": "<REDACTED_ABS_PATH>/example-repo/.github/workflows/ci.yml",
+    "patch_file": null,
+    "diff": null
+  },
+  {
+    "title": "Secrets management missing",
+    "description": "Pipelines should pull secrets from managed stores instead of plaintext.",
+    "recommendation": "Reference secrets via GitHub/Azure secrets or Vault integrations.",
+    "severity": "high",
+    "category": "cicd",
+    "path": "<REDACTED_ABS_PATH>/example-repo/.github/workflows/ci.yml",
+    "patch_file": null,
+    "diff": null
+  },
+  {
+    "title": "No artifact retention",
+    "description": "Build outputs are not archived for debugging or promotion.",
+    "recommendation": "Upload build artifacts (logs, images, packages) with retention policies.",
+    "severity": "medium",
+    "category": "cicd",
+    "path": "<REDACTED_ABS_PATH>/example-repo/.github/workflows/ci.yml",
+    "patch_file": null,
+    "diff": null
+  }
+]

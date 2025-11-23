@@ -1,0 +1,15 @@
+--- <REDACTED_ABS_PATH>/example-repo/.github/workflows/ci.yml
+
++++ <REDACTED_ABS_PATH>/example-repo/.github/workflows/ci.yml
+
+@@ -11,3 +11,9 @@
+
+         run: pip install -r requirements.txt
+       - name: Run tests
+         run: pytest
++    - name: Upload artifacts
++      uses: actions/upload-artifact@v4
++      with:
++        name: build-logs
++        path: ./build
++        retention-days: 7
