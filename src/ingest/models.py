@@ -17,5 +17,6 @@ class AuditIssue:
     severity: str
     category: str
     path: str
+    metadata: Dict[str, str] = field(default_factory=dict)
     patch_file: Optional[str] = None
     diff: Optional[str] = None

@@ -1,30 +1,34 @@
-import re
 from pathlib import Path
 from typing import List
+
+import yaml
 
 from ingest.models import DetectedResource
 
 
-_K8S_KIND_PATTERN = re.compile(r"^kind:\\s*(Deployment|StatefulSet|DaemonSet|Service|Ingress|Pod)$", re.IGNORECASE | re.MULTILINE)
-_APIV_PATTERN = re.compile(r"^apiVersion:", re.IGNORECASE | re.MULTILINE)
-
-
 def detect_k8s_manifests(root: Path) -> List[DetectedResource]:
+    """Detect Kubernetes manifests by parsing YAML documents."""
     manifests: List[DetectedResource] = []
     for path in root.rglob("*.y*ml"):
         if not path.is_file():
             continue
         try:
-            text = path.read_text(encoding="utf-8", errors="ignore")
+            docs = list(yaml.safe_load_all(path.read_text(encoding="utf-8", errors="ignore")))
         except Exception:
             continue
-        if _APIV_PATTERN.search(text) and _K8S_KIND_PATTERN.search(text):
-            manifests.append(DetectedResource(kind="k8s", path=str(path), metadata={"kind_hint": _extract_kind(text)}))
+        for doc in docs:
+            if not isinstance(doc, dict):
+                continue
+            kind = doc.get("kind")
+            api_version = doc.get("apiVersion")
+            if not kind or not api_version:
+                continue
+            metadata = doc.get("metadata") or {}
+            manifests.append(
+                DetectedResource(
+                    kind="k8s",
+                    path=str(path),
+                    metadata={"kind": str(kind), "name": metadata.get("name", ""), "apiVersion": str(api_version)},
+                )
+            )
     return manifests
-
-
-def _extract_kind(text: str) -> str:
-    for line in text.splitlines():
-        if line.lower().startswith("kind:"):
-            return line.split(":", 1)[1].strip()
-    return "unknown"

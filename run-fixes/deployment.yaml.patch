@@ -1,0 +1,14 @@
+--- /home/rahne1/Projects/example-repo/k8s/deployment.yaml
+
++++ /home/rahne1/Projects/example-repo/k8s/deployment.yaml
+
+@@ -14,7 +14,7 @@
+
+     spec:
+       containers:
+       - name: demo
+-        image: ghcr.io/example/demo:latest
++        image: ghcr.io/example/demo:stable
+         ports:
+         - containerPort: 8080
+         resources:

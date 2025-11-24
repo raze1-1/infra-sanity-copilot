@@ -2,3 +2,8 @@
 - 2025-11-23T20:09:54+00:00 Provided local testing instructions for Infra Sanity Copilot.
 - 2025-11-23T20:10:16+00:00 Shared next-step options to install deps and run audits; awaiting repo path/approval to execute.
 - 2025-11-23T20:28:01+00:00 Swapped CLI entrypoint to uv-friendly infra_sanity_cli package, fixed Typer wiring, created example-repo, ran uv installs/tests/audit/apply/report/export; generated reports and patches.
+- 2025-11-23T22:39:28+00:00 Reworked audits to parse Docker/K8s/CI configs, added metadata-driven fix generation with optional apply, and hardened Terraform fixes; pytest not installed for local run.
+- 2025-11-23T23:35:54+00:00 Installed deps via uv, ran apply-fixes --apply against example-repo, improved Terraform regexes, added K8s image pinning fixes, and verified clean audit output.
+- 2025-11-23T23:38:55+00:00 Fixed GitHub Actions YAML key quoting, reran audit on example-repo (now clean), and confirmed applied fixes (Docker/K8s/CI/Terraform) landed in repo and patches.
+- 2025-11-23T23:56:15+00:00 Added comprehensive audit/fix pytest suite, tightened K8s security-context detection, adjusted Terraform secret detection sample, and ran full pytest (all passing).
+- 2025-11-24T01:20:11Z Added severity-aware filtering, severity summaries in reports, updated CLI options/docs, expanded smoke coverage, and verified tests via uv+pytest.

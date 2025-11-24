@@ -8,6 +8,7 @@ Infra Sanity Copilot is a DevOps audit CLI that scans repositories for Docker, K
 - Auto-generated patch files to remediate common issues.
 - Markdown and PDF report builder with embedded diffs.
 - CLI commands for auditing, applying fixes, generating reports, and exporting summaries.
+- Severity-aware filtering for focused runs and severity breakdowns in reports.
 
 ## Quickstart (uv-based)
 ```bash
@@ -17,9 +18,9 @@ export PATH=\"$HOME/.local/bin:$PATH\"
 
 cd infra-sanity-copilot
 UV_PROJECT_ENVIRONMENT=.venv uv pip install -e .
-UV_PROJECT_ENVIRONMENT=.venv uv run infra-sanity audit /path/to/repo
-UV_PROJECT_ENVIRONMENT=.venv uv run infra-sanity report /path/to/repo --output report/report.md --pdf
-UV_PROJECT_ENVIRONMENT=.venv uv run infra-sanity apply-fixes /path/to/repo --patches fixes
+UV_PROJECT_ENVIRONMENT=.venv uv run infra-sanity audit /path/to/repo --min-severity high
+UV_PROJECT_ENVIRONMENT=.venv uv run infra-sanity report /path/to/repo --output report/report.md --pdf --min-severity medium
+UV_PROJECT_ENVIRONMENT=.venv uv run infra-sanity apply-fixes /path/to/repo --patches fixes --min-severity medium
 ```
 
 ## CLI Commands

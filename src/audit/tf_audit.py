@@ -5,9 +5,9 @@ from ingest.models import AuditIssue, DetectedResource
 from ingest.repo_scanner import load_file_snippet
 
 
-SECURITY_GROUP_PATTERN = re.compile(r"0\\.0\\.0\\.0/0")
-SECRET_PATTERN = re.compile(r"(aws_secret_access_key|password|token)\\s*=\\s*\"[^\"]+\"", re.IGNORECASE)
-PROVIDER_PIN_PATTERN = re.compile(r"required_version\\s*=\\s*\"[^\"]+\"")
+SECURITY_GROUP_PATTERN = re.compile(r"0\.0\.0\.0/0")
+SECRET_PATTERN = re.compile(r'(aws_secret_access_key|password|token)\s*=\s*"[^"]+"', re.IGNORECASE)
+PROVIDER_PIN_PATTERN = re.compile(r'required_version\s*=\s*"[^"]+"')
 
 
 def audit(resources: List[DetectedResource]) -> List[AuditIssue]:
@@ -25,6 +25,7 @@ def audit(resources: List[DetectedResource]) -> List[AuditIssue]:
                     severity="critical",
                     category="terraform",
                     path=res.path,
+                    metadata={"check": "open_sg"},
                 )
             )
         if SECRET_PATTERN.search(content):
@@ -36,6 +37,7 @@ def audit(resources: List[DetectedResource]) -> List[AuditIssue]:
                     severity="high",
                     category="terraform",
                     path=res.path,
+                    metadata={"check": "secret"},
                 )
             )
         if "backend \"local\"" in content.lower():
@@ -47,6 +49,7 @@ def audit(resources: List[DetectedResource]) -> List[AuditIssue]:
                     severity="medium",
                     category="terraform",
                     path=res.path,
+                    metadata={"check": "local_backend"},
                 )
             )
         if not PROVIDER_PIN_PATTERN.search(content):
@@ -58,6 +61,7 @@ def audit(resources: List[DetectedResource]) -> List[AuditIssue]:
                     severity="low",
                     category="terraform",
                     path=res.path,
+                    metadata={"check": "version"},
                 )
             )
     return issues

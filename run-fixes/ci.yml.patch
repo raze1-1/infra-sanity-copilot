@@ -1,0 +1,45 @@
+--- /home/rahne1/Projects/example-repo/.github/workflows/ci.yml
+
++++ /home/rahne1/Projects/example-repo/.github/workflows/ci.yml
+
+@@ -1,13 +1,32 @@
+
+ name: CI
+-on:
++true:
+   push:
+-    branches: [main]
++    branches:
++    - main
+ jobs:
+   build:
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: actions/checkout@v4
+-      - name: Install deps
+-        run: pip install -r requirements.txt
+-      - name: Run tests
+-        run: pytest
++    - name: Cache dependencies
++      uses: actions/cache@v4
++      with:
++        path: ~/.cache/pip
++        key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements*.txt') }}
++    - uses: actions/checkout@v4
++    - name: Install deps
++      run: pip install -r requirements.txt
++    - name: Run tests
++      run: pytest
++    - name: Upload artifacts
++      uses: actions/upload-artifact@v4
++      with:
++        name: build-artifacts
++        path: ./build
++        retention-days: 7
++'on':
++  pull_request:
++    branches:
++    - main
++permissions:
++  contents: read
++  pull-requests: write

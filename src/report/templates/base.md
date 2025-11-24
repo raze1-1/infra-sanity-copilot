@@ -4,6 +4,10 @@
 - Generated: {{ generated_at }}
 - Total Issues: {{ total_issues }}
 
+## Severity Breakdown
+{% for severity, count in severity_summary.items() %}- **{{ severity.title() }}**: {{ count }}
+{% endfor %}
+
 ## Summary by Category
 {% for category, items in summary.items() %}- **{{ category }}**: {{ items|length }} issues
 {% endfor %}

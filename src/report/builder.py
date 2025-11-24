@@ -10,6 +10,7 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 
 from ingest.models import AuditIssue
+from ingest.severity import sort_by_severity, summarize_severities
 
 
 class ReportBuilder:
@@ -27,12 +28,14 @@ class ReportBuilder:
         summary: Dict[str, List[AuditIssue]] = defaultdict(list)
         for issue in issues:
             summary[issue.category].append(issue)
+        ordered_issues = sort_by_severity(issues)
         rendered = template.render(
             target=target,
             generated_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),
             total_issues=len(issues),
-            issues=issues,
+            issues=ordered_issues,
             summary=summary,
+            severity_summary=summarize_severities(issues),
         )
         out_path = Path(output_path)
         out_path.parent.mkdir(parents=True, exist_ok=True)
